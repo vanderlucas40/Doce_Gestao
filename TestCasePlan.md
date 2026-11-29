@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Doce Gestão — sistema de gestão multi-loja para confeitarias |
 | Fase | Phase 3 — Macro Entrega 3: Desenvolvimento, Integração e Garantia da Qualidade |
-| Versão / data | 1.5 — 22/11/2026 |
+| Versão / data | 1.6 — 29/11/2026 |
 | Equipe | Vandemberg Lucas Lima Melo (2112090004) · Ítalo de Farias Costa (2515050012) |
 | Professor | Jeremias Araújo |
 | Repositório | https://github.com/vanderlucas40/Doce_Gestao |
@@ -23,10 +23,10 @@ Verificar que o sistema cumpre os requisitos **Must** e **Should** da Fase 1, co
 | Integração (backend) | Spring Boot Test + Testcontainers (MySQL 8 real, migrações Flyway, `ddl-auto=validate`) | Atomicidade, persistência, histórico, concorrência |
 | API (backend) | MockMvc + Spring Security + Testcontainers | Autenticação, perfis, isolamento por loja, contratos HTTP |
 | Unitário (frontend) | Vitest + jsdom + Testing Library | Cliente HTTP, sessão (`useAuth`), carrinho do PDV, variação do Dashboard |
-| Integração contínua | GitHub Actions (`.github/workflows/ci.yml`) | A cada push na `main`: as duas suítes, build e smoke test do `docker compose` (sobe, faz login, confere 401); falha se algum teste for ignorado |
+| Integração contínua | GitHub Actions (`.github/workflows/ci.yml`) | A cada push e pull request na `main`: as duas suítes, build e smoke test do `docker compose` (sobe, faz login, confere 401); falha se algum teste for ignorado |
 | Aceitação (manual) | Navegador + Docker Compose | Fluxos de ponta a ponta, responsividade, portabilidade |
 
-**Ambiente de execução:** Java 21.0.7, Maven 3.9.14, Docker Desktop (Testcontainers com `mysql:8.0`), Node 20 / Vitest 2.1.9.
+**Ambiente de execução:** Java 21.0.7, Maven 3.9.14, Docker Desktop (Testcontainers com `mysql:8.0`), Node 22 / Vite 8.4 / Vitest 5.1.2 (atualizados em 29/11 pelo PR #1; `npm audit` sem vulnerabilidades).
 
 **Como executar:**
 ```bash
@@ -289,7 +289,7 @@ Durante a execução, os testes revelaram defeitos que a revisão de código nã
 |---|---|---|
 | Categoria de produto | Botões falsos removidos do PDV (não filtravam nada) | Evolução futura: coluna de categoria no produto e filtro no PDV |
 | Credenciais de demonstração no login | Sempre visíveis, por decisão da equipe (facilita a avaliação) | Em uso real: `APP_SEED_ENABLED=false` e troca das senhas |
-| Dependências de desenvolvimento (vite 5, vitest 2) | `npm audit` aponta vulnerabilidades só em ferramentas de build/teste; nada vai para o bundle servido pelo Nginx | Atualizar para vite 8 / vitest 5 após a entrega (mudança de versão principal) |
+| Dependências de desenvolvimento | Resolvido em 29/11: vite 8, vitest 5 e jsdom 31 com Node 22 (PR #1); `npm audit` sem vulnerabilidades | Rodar `npm audit` a cada atualização de dependência |
 | Token JWT em `localStorage` (R07) | Exposto a XSS | CSP no Nginx; cookie httpOnly em versão futura |
 | CORS fixo em localhost (R09) | Quebra em outro domínio | Tornar configurável por variável de ambiente |
 | Instância única de API e banco (R10) | Sem alta disponibilidade | Aceito para o escopo acadêmico |

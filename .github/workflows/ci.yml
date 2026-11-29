@@ -1,6 +1,6 @@
 # Integração contínua do Doce Gestão: roda a cada push e pull request na main.
-# Três jobs independentes: backend (59 testes, MySQL via Testcontainers),
-# frontend (17 testes + build) e smoke test do docker compose (RNF07).
+# Três jobs independentes: backend (61 testes, MySQL via Testcontainers),
+# frontend (23 testes + build) e smoke test do docker compose (RNF07).
 name: CI
 
 on:
@@ -51,7 +51,7 @@ jobs:
           retention-days: 14
 
   frontend:
-    name: Frontend (Node 20 + Vitest)
+    name: Frontend (Node 22 + Vitest)
     runs-on: ubuntu-latest
     defaults:
       run:
