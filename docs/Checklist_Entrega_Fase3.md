@@ -11,7 +11,7 @@ Marque cada item antes do envio (prazo: **03/12/2026**). Responsável e data aju
 | [x] | Segredos fora do repositório | `.env` só local; `JWT_SECRET` obrigatório; `.env.example` atualizado | | 22/11 |
 | [x] | Pipeline de CI verde | Aba *Actions*: Backend (61, `Skipped: 0`), Frontend e Smoke test verdes; conferir de novo no último commit | | 29/11 |
 | [x] | Teste de clone limpo | Pasta nova: `git clone` → `cp .env.example .env` (com `JWT_SECRET`) → `docker compose up --build` → login `admin` | | |
-| [ ] | Tag da versão | Mover `v6.0.0` para o commit final da `main` validado pelo CI e criar a release no GitHub | | |
+| [x] | Tag da versão | `v6.0.0` no commit final da `main` validado pelo CI; release “v6.0.0 — Entrega da Fase 3” publicada | Vandemberg | 29/11 |
 
 ## 2. Testes
 
@@ -33,7 +33,7 @@ Marque cada item antes do envio (prazo: **03/12/2026**). Responsável e data aju
 | [x] | Artefatos das Fases 1 e 2 | `docs/fase1`, `docs/fase2` com os nomes do enunciado | | 22/11 |
 | [x] | Registro de Utilização da IA | `Registro_de_Utilização_da_IA.pdf` (raiz do projeto) | | 22/11 |
 | [x] | Revisão do Registro de IA | Nome da fase conforme o enunciado; participação de cada integrante; Gemini; período de 26 a 29/11 (v1.6) | | 29/11 |
-| [ ] | README final | Como executar, testar, credenciais de demonstração e link do CI conferidos por quem não escreveu | | |
+| [x] | README final | Como executar, testar, credenciais de demonstração e link do CI conferidos por quem não escreveu | Ítalo | 29/11 |
 
 ## 4. Itens em aberto (decidir antes da entrega)
 
@@ -49,5 +49,5 @@ Marque cada item antes do envio (prazo: **03/12/2026**). Responsável e data aju
 | OK | Item | Critério de pronto |
 |---|---|---|
 | [ ] | Link do repositório | Aberto com uma conta que não é dos autores (público ou professor convidado) |
-| [ ] | Arquivos conferidos | Nomes iguais aos do enunciado; PDFs abrem e imprimem legíveis |
+| [x] | Arquivos conferidos | Nomes iguais aos do enunciado; PDFs abrem e imprimem legíveis (conferido em 29/11) |
 | [ ] | Envio | Até 03/12, de preferência com um dia de reserva |
