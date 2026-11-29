@@ -1,6 +1,7 @@
 # Integração contínua do Doce Gestão: roda a cada push e pull request na main.
-# Três jobs independentes: backend (61 testes, MySQL via Testcontainers),
-# frontend (23 testes + build) e smoke test do docker compose (RNF07).
+# Quatro jobs: backend (61 testes, MySQL via Testcontainers),
+# frontend (23 testes + build), smoke test do docker compose (RNF07) e da
+# configuração de produção (Caddy + HTTPS, docker-compose.prod.yml).
 name: CI
 
 on:
@@ -99,3 +100,46 @@ jobs:
       - name: Derrubar
         if: always()
         run: docker compose down -v
+
+  compose-prod:
+    name: Smoke test (produção, HTTPS)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Criar .env de produção para teste
+        run: |
+          cp .env.example .env
+          SECRET=$(openssl rand -base64 64 | tr -d '\n')
+          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=${SECRET}|" .env
+          # DOMAIN=localhost: o Caddy emite certificado da própria CA interna (sem Let's Encrypt)
+          grep -q '^DOMAIN=localhost$' .env
+      - name: Validar e subir a pilha de produção
+        run: |
+          docker compose -f docker-compose.prod.yml config -q
+          docker compose -f docker-compose.prod.yml up -d --build --wait --wait-timeout 300
+      - name: Verificar HTTPS, redirecionamento e API
+        run: |
+          # Só 80 e 443 publicadas: banco e API não ficam expostos
+          PORTAS=$(docker compose -f docker-compose.prod.yml ps --format json \
+                    | jq -cs 'flatten | [.[].Publishers[]? | select(.PublishedPort > 0) | .PublishedPort] | unique')
+          echo "Portas publicadas: $PORTAS"; test "$PORTAS" = "[80,443]"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/)" = "308"
+          curl -fsSk https://localhost/ | grep -qi '<div id="root"'
+          TOKEN=$(curl -fsSk -X POST https://localhost/api/auth/login \
+                    -H 'Content-Type: application/json' \
+                    -d '{"username":"admin","password":"admin123"}' | jq -r .token)
+          test -n "$TOKEN" && test "$TOKEN" != "null"
+          test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/api/stores)" = "401"
+          curl -fsSkI https://localhost/ | grep -qi 'strict-transport-security'
+      - name: Backup do banco
+        run: |
+          deploy/backup.sh
+          ls backups/*.sql.gz
+          gzip -dc backups/*.sql.gz | grep -q 'CREATE TABLE `products`'
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml logs --no-color --tail=200
+      - name: Derrubar
+        if: always()
+        run: docker compose -f docker-compose.prod.yml down -v
