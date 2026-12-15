@@ -11,7 +11,7 @@ Repositório: https://github.com/vanderlucas40/Doce_Gestao · Equipe: Vandemberg
 | Artefato | Onde |
 |---|---|
 | 01. Apresentação (slides) | [`docs/apresentacao/`](docs/apresentacao/) |
-| 02. Aplicação implantada | **APP_URL** (Oracle Cloud, HTTPS) · usuários de avaliação: `admin` / `admin123` e `operador.centro` / `operador123` |
+| 02. Aplicação implantada | **https://163-176-37-79.sslip.io** (Oracle Cloud, VM Ampere A1 em São Paulo, HTTPS) · usuários de avaliação: `admin` / `admin123` e `operador.centro` / `operador123` |
 | 03. README (instalação, configuração, execução e manutenção) | este arquivo: [Instalação](#1-instalação) · [Configuração](#2-configuração) · [Execução](#3-execução) · [Manutenção](#4-manutenção) |
 | 04. Manual do Usuário | [`Manual_do_Usuário.pdf`](Manual_do_Usuário.pdf) |
 | 05. Relatório de Utilização de IA | [`Relatório_de_Utilização_de_IA.pdf`](Relatório_de_Utilização_de_IA.pdf) |
