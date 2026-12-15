@@ -25,6 +25,7 @@ Defeitos encontrados e corrigidos na Fase 3. Os IDs de risco (R01–R10) seguem 
 | DEF-19 | — | RNF04, RF07, RF08, RF17 | Alta | Corrigido |
 | DEF-20 | — | RNF10, RF18 | Baixa | Corrigido |
 | DEF-21 | — | RF11, RF19, RNF04 | Média | Corrigido |
+| DEF-22 | — | RF11, RF12 | Média | Corrigido |
 
 ## DEF-01 — Operador não consegue ajustar estoque da própria loja
 
@@ -174,6 +175,16 @@ Achado no reteste do CT-MAN-09 (captura do Estoque a 1280 px) e confirmado por v
 
 - **Commit:** `fix(frontend): remove ações sem efeito e dados fictícios (DEF-21)`
 - **Teste:** CT-SEG-16 (API); reteste manual das telas.
+
+## DEF-22 — Insumo recém-cadastrado não aparecia no Estoque da loja
+
+Achado em 14/12/2026, ao escrever o Manual do Usuário (Fase 4) conferindo cada fluxo contra o código.
+
+- **Sintoma:** o administrador cadastrava um insumo em Cadastros, mas ele não aparecia na aba *Insumos e Matéria-Prima* do Estoque. Sem o cartão, não havia como lançar o estoque inicial pela tela, e o insumo não podia ser usado nas fornadas.
+- **Causa:** `GET /stores/{id}/ingredients` listava só os insumos que já tinham registro em `ingredient_stock` naquela loja; o cadastro não cria esse registro.
+- **Correção:** a listagem inclui os insumos ativos sem registro, com quantidade 0 (e em alerta, se o mínimo for maior que zero). O primeiro *Ajustar* cria o registro pela rotina que já existia (`upsert`) e grava a movimentação com o motivo.
+- **Commit:** `fix(estoque): insumo recém-cadastrado aparece no estoque da loja (DEF-22)`
+- **Teste:** CT-EST-06 (`IngredientStockServiceTest`).
 
 **Limitação aceita pela equipe:** a tela de login mostra sempre as credenciais de demonstração (`admin / admin123 · operador.centro / operador123`), para facilitar a avaliação. Em uso real, desligar o seed (`APP_SEED_ENABLED=false`) e trocar as senhas.
 

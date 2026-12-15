@@ -113,7 +113,7 @@ export function Estoque() {
             ? filteredInv.map(item => <ProductStockCard key={item.inventoryId} item={item} onEdit={() => openEdit(item, 'product')} />)
             : <Empty msg="Nenhum produto encontrado" />
           : filteredIngr.length
-            ? filteredIngr.map(item => <IngredientCard key={item.stockId} item={item} onEdit={() => openEdit(item, 'ingredient')} />)
+            ? filteredIngr.map(item => <IngredientCard key={item.ingredientId} item={item} onEdit={() => openEdit(item, 'ingredient')} />)
             : <Empty msg="Nenhum insumo encontrado" />
         }
       </div>
