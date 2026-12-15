@@ -1,7 +1,7 @@
 import { useState }                                              from 'react'
 import { useFetch }                                              from '../hooks/useFetch'
 import { productsApi, ingredientsApi, recipeApi }               from '../api'
-import { Icon, Card, Modal, Toast, useToast, fmtBRL, fmtQty }           from '../components/ui'
+import { Icon, ProductImage, IngredientIcon, Card, Modal, Toast, useToast, fmtBRL, fmtQty }           from '../components/ui'
 
 export function Cadastros() {
   const { toast, show: showToast } = useToast()
@@ -395,8 +395,8 @@ function RecipeModal({ product, ingredients, onClose, showToast }) {
 function ProductCatalogCard({ item, onEdit, onDeact, onRecipe }) {
   return (
     <div className="bg-surface-container-low rounded-3xl overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl">
-      <div className="h-28 bg-gradient-to-br from-primary-fixed to-surface-container-high flex items-center justify-center relative">
-        <Icon name="cake" fill className="text-primary opacity-20" style={{ fontSize: '56px' }} />
+      <div className="h-28 overflow-hidden relative">
+        <ProductImage name={item.name} iconClassName="text-5xl" />
         <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-primary font-bold text-xs">
           {fmtBRL(item.price)}
         </div>
@@ -435,7 +435,7 @@ function IngredientCatalogCard({ item, onEdit, onDeact }) {
   return (
     <div className="bg-surface-container-low rounded-3xl overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl">
       <div className="h-28 bg-gradient-to-br from-secondary-container to-surface-container-high flex items-center justify-center relative">
-        <Icon name="grocery" fill className="text-secondary opacity-20" style={{ fontSize: '56px' }} />
+        <IngredientIcon name={item.name} className="text-secondary text-5xl opacity-60" />
         {!item.active && (
           <div className="absolute top-2 left-2">
             <span className="bg-error text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Inativo</span>

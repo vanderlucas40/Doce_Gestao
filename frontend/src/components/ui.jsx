@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { productImage, ingredientIcon } from '../utils/productImage'
 
 // ── Ícone Material ────────────────────────────────────────────
 export function Icon({ name, fill = false, className = '' }) {
@@ -10,6 +11,25 @@ export function Icon({ name, fill = false, className = '' }) {
       {name}
     </span>
   )
+}
+
+// ── Imagem do produto (ilustração pelo nome; sem ilustração, ícone padrão) ──
+export function ProductImage({ name, className = '', iconClassName = 'text-5xl' }) {
+  const src = productImage(name)
+  if (src) {
+    return <img src={src} alt={name} loading="lazy" draggable="false"
+      className={`w-full h-full object-cover ${className}`} />
+  }
+  return (
+    <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-fixed to-surface-container-high ${className}`}>
+      <Icon name="cake" fill className={`text-primary opacity-30 ${iconClassName}`} />
+    </div>
+  )
+}
+
+// ── Ícone do insumo pelo tipo (ovos, leite, farinha...) ──
+export function IngredientIcon({ name, className = '' }) {
+  return <Icon name={ingredientIcon(name)} fill className={className} />
 }
 
 // ── Spinner ───────────────────────────────────────────────────

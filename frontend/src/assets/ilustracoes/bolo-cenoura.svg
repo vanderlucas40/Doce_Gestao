@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Bolo de cenoura com cobertura de chocolate">
+  <rect width="400" height="300" fill="#ffe9e5"/>
+  <circle cx="200" cy="150" r="118" fill="#ffdad3"/>
+  <ellipse cx="200" cy="236" rx="120" ry="20" fill="#2b1613" opacity=".08"/>
+  <!-- prato -->
+  <ellipse cx="200" cy="226" rx="112" ry="22" fill="#ffffff"/>
+  <ellipse cx="200" cy="222" rx="96" ry="16" fill="#fff0ee"/>
+  <!-- massa -->
+  <path d="M112 150 v62 a88 18 0 0 0 176 0 v-62 z" fill="#e8913a"/>
+  <path d="M112 182 a88 18 0 0 0 176 0" fill="none" stroke="#c9742a" stroke-width="3" opacity=".5"/>
+  <circle cx="140" cy="198" r="2.5" fill="#c9742a"/><circle cx="168" cy="210" r="2" fill="#c9742a"/>
+  <circle cx="236" cy="206" r="2.5" fill="#c9742a"/><circle cx="262" cy="196" r="2" fill="#c9742a"/>
+  <!-- cobertura de chocolate com escorridos -->
+  <ellipse cx="200" cy="150" rx="88" ry="20" fill="#5a2e1f"/>
+  <path d="M112 150 q0 12 6 14 q6 2 6 16 q0 8 7 8 q7 0 7 -12 q0 -8 8 -6 q10 2 12 10 q2 8 9 6 q6 -2 6 -12 q0 -6 10 -4 q14 4 26 4 q10 0 12 10 q2 9 9 9 q8 0 8 -12 q0 -6 9 -8 q12 -2 14 6 q2 10 9 10 q7 0 7 -14 q0 -10 7 -12 q7 -2 7 -14 z" fill="#5a2e1f"/>
+  <ellipse cx="185" cy="146" rx="40" ry="6" fill="#ffffff" opacity=".12"/>
+  <!-- cenourinhas de enfeite -->
+  <g transform="translate(176 128) rotate(-18)">
+    <path d="M0 0 l26 6 l-26 8 z" fill="#f07c2a"/><path d="M-2 2 l-10 -8 M-2 7 l-12 0 M-2 11 l-10 8" stroke="#4f8a3c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(214 136) rotate(12)">
+    <path d="M0 0 l26 6 l-26 8 z" fill="#f07c2a"/><path d="M-2 2 l-10 -8 M-2 7 l-12 0 M-2 11 l-10 8" stroke="#4f8a3c" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
