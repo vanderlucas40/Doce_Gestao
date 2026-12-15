@@ -32,4 +32,16 @@ public class IngredientStockResponse {
         r.updatedAt     = s.getUpdatedAt();
         return r;
     }
+
+    /** Insumo ativo sem registro de estoque na loja: quantidade 0, ainda sem id de estoque (DEF-22). */
+    public static IngredientStockResponse empty(Ingredient i) {
+        var r = new IngredientStockResponse();
+        r.ingredientId   = i.getId();
+        r.ingredientName = i.getName();
+        r.unit           = i.getUnit();
+        r.quantity       = java.math.BigDecimal.ZERO;
+        r.minQuantity    = i.getMinQuantity();
+        r.belowMinimum   = java.math.BigDecimal.ZERO.compareTo(i.getMinQuantity()) < 0;
+        return r;
+    }
 }
