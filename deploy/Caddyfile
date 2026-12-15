@@ -1,0 +1,15 @@
+# Caddy: HTTPS automático para o domínio do .env e proxy para o Nginx do frontend,
+# que por sua vez encaminha /api/ ao backend.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:80
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	log {
+		output stdout
+		format console
+	}
+}

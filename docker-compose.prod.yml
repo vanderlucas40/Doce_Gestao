@@ -1,0 +1,95 @@
+# ============================================================
+#  Doce Gestão — Docker Compose de PRODUÇÃO (servidor com IP público)
+#
+#  Diferenças para o docker-compose.yml (desenvolvimento):
+#    - Caddy na frente, com HTTPS automático (Let's Encrypt) para ${DOMAIN}
+#    - só as portas 80 e 443 ficam abertas; banco, API e Nginx ficam na rede interna
+#    - dados de demonstração desligados por padrão (APP_SEED_ENABLED)
+#
+#  Uso (no servidor, com o .env de produção preenchido):
+#    docker compose -f docker-compose.prod.yml up -d --build --wait
+#    docker compose -f docker-compose.prod.yml logs -f backend
+#    deploy/backup.sh                     # cópia do banco em backups/
+# ============================================================
+
+name: docegestao
+
+services:
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-docegestao}
+      TZ: America/Sao_Paulo
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:?defina SPRING_DATASOURCE_URL no .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?defina SPRING_DATASOURCE_PASSWORD no .env}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (openssl rand -base64 64)}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      APP_SEED_ENABLED: ${APP_SEED_ENABLED:-false}
+      APP_CORS_ALLOWED_ORIGINS: https://${DOMAIN}
+      # Limita o heap a 75% da memória do contêiner e fixa o fuso de Brasília
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75 -Duser.timezone=America/Sao_Paulo"
+      TZ: America/Sao_Paulo
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8080/api/auth/login || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:?defina DOMAIN no .env, por exemplo 203-0-113-10.sslip.io}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
