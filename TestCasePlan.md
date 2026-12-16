@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Doce Gestão — sistema de gestão multi-loja para confeitarias |
 | Fase | Phase 3 — Macro Entrega 3: Desenvolvimento, Integração e Garantia da Qualidade |
-| Versão / data | 1.6 — 29/11/2026 |
+| Versão / data | 1.7 — 14/12/2026 |
 | Equipe | Vandemberg Lucas Lima Melo (2112090004) · Ítalo de Farias Costa (2515050012) |
 | Professor | Jeremias Araújo |
 | Repositório | https://github.com/vanderlucas40/Doce_Gestao |
@@ -95,7 +95,7 @@ cd frontend && npm test    # 23 casos
 | CT-FIC-04 | Item de ficha de outro produto não pode ser removido por este produto | Unitário (Mockito) | RF13 | — | `RecipeServiceTest#removeItemDeOutroProduto` | ✅ Passou |
 | CT-FIC-05 | Remove item da ficha do próprio produto | Unitário (Mockito) | RF13 | — | `RecipeServiceTest#removeItem` | ✅ Passou |
 
-### 4.4 Estoque e concorrência (5 casos)
+### 4.4 Estoque e concorrência (6 casos)
 
 | ID | Cenário e resultado esperado | Tipo | Requisitos | Defeito | Implementação | Resultado |
 |---|---|---|---|---|---|---|
@@ -104,6 +104,7 @@ cd frontend && npm test    # 23 casos
 | CT-EST-03 | 8 vendas simultâneas com 3 unidades em estoque nunca vendem além do saldo | Integração (MySQL real) | RN06, RNF06 | DEF-09 | `StockConcurrencyIntegrationTest#vendasSimultaneas` | ✅ Passou |
 | CT-EST-04 | Ajustes manuais gravam motivo, autor e saldo anterior/novo (R10) | API (MockMvc + MySQL real) | RF07, RF08 | — | `MovementsAndPagingApiIntegrationTest#ajusteGravaMovimentacao` | ✅ Passou |
 | CT-EST-05 | Operador não vê movimentações de outra loja (403) | API (MockMvc + MySQL real) | RN01, RNF02 | DEF-08 | `MovementsAndPagingApiIntegrationTest#movimentacoesOutraLoja` | ✅ Passou |
+| CT-EST-06 | Insumo recém-cadastrado aparece na loja com quantidade 0 | Unitário (Mockito) | RF11, RF12 | DEF-22 | `IngredientStockServiceTest#insumoSemRegistroApareceComZero` | ✅ Passou |
 
 ### 4.5 Acesso e segurança (16 casos)
 
@@ -201,7 +202,8 @@ Executado com `docker compose up --build` em `http://localhost:3000`, dados de d
 | RF08 | CT-EST-02, CT-EST-04, CT-FE-20, CT-SEG-06 | 4 |
 | RF09 | CT-FE-01, CT-FE-02, CT-FE-03, CT-FE-04, CT-FE-05, CT-VEN-01, CT-VEN-04, CT-VEN-05 | 8 |
 | RF10 | CT-VEN-01, CT-VEN-03, CT-VEN-09, CT-VEN-10, CT-VEN-12, CT-VEN-14 | 6 |
-| RF11 | CT-FE-18, CT-FE-19, CT-VEN-07, CT-VEN-08 | 4 |
+| RF11 | CT-EST-06, CT-FE-18, CT-FE-19, CT-VEN-07, CT-VEN-08 | 5 |
+| RF12 | CT-EST-06 | 1 |
 | RF13 | CT-FIC-01, CT-FIC-02, CT-FIC-03, CT-FIC-04, CT-FIC-05, CT-SEG-13 | 6 |
 | RF14 | CT-PRO-04, CT-PRO-15 | 2 |
 | RF15 | CT-PRO-01, CT-PRO-02, CT-PRO-03 | 3 |
@@ -228,7 +230,7 @@ Executado com `docker compose up --build` em `http://localhost:3000`, dados de d
 | RNF06 | CT-EST-02, CT-EST-03, CT-PRO-14, CT-PRO-16, CT-VEN-06, CT-VEN-13 | 6 |
 | RNF10 | CT-FE-07, CT-FE-20, CT-FE-21 | 3 |
 
-**Requisitos Must/Should sem caso automatizado:** RF12, RF17, RNF04, RNF07, RNF08, RNF09, RN08, RN14 — cobertos pelo roteiro manual da seção 5 (CT-MAN-06 a CT-MAN-14). RNF07 e RNF08: CT-MAN-01 e CT-MAN-02.
+**Requisitos Must/Should sem caso automatizado:** RF17, RNF04, RNF07, RNF08, RNF09, RN08, RN14 — cobertos pelo roteiro manual da seção 5 (CT-MAN-06 a CT-MAN-14). RNF07 e RNF08: CT-MAN-01 e CT-MAN-02.
 
 ## 7. Defeitos encontrados e corrigidos
 
@@ -255,8 +257,9 @@ Executado com `docker compose up --build` em `http://localhost:3000`, dados de d
 | DEF-19 | Celular sem acesso a Estoque, Relatórios e Equipe | — | RNF04, RF07, RF08, RF17 | Alta | Corrigido | Reteste manual do CT-MAN-09 (375 px) |
 | DEF-20 | CSV com data sem ano; resultado antigo sob intervalo inválido | — | RNF10, RF18 | Baixa | Corrigido | CT-FE-21 |
 | DEF-21 | Elementos sem ação e dados fictícios herdados do protótipo | — | RF11, RF19, RNF04 | Média | Corrigido | CT-SEG-16 + conferência manual das telas (22/11) |
+| DEF-22 | Insumo recém-cadastrado não aparecia no Estoque da loja | — | RF11, RF12 | Média | Corrigido | CT-EST-06 |
 
-Total: 21 defeitos, todos corrigidos; nenhum defeito Alta aberto.
+Total: 22 defeitos, todos corrigidos; nenhum defeito Alta aberto.
 
 ## 8. Evidências de execução
 
@@ -279,7 +282,7 @@ Total: 21 defeitos, todos corrigidos; nenhum defeito Alta aberto.
 | 22/11/2026 | Correção DEF-21 | `mvn test` + `npm test` (equipe) e CI (commit `fcd5442`, tag `v6.0.0`) | 61/61, `Skipped: 0` + 23/23 ✅ |
 | 22/11/2026 | Conferência do DEF-21 na tela | Chrome: Estoque, Dashboard, PDV (admin e operador), Equipe | ✅ |
 
-**Total automatizado: 84 casos (61 backend + 23 frontend), 100% aprovados, executados também no CI a cada push.** Os relatórios detalhados ficam em `backend/target/surefire-reports/` após cada execução; recomenda-se anexar a saída final de `mvn test` e `npm test` em `docs/evidencias/`.
+**Total automatizado: 85 casos (62 backend + 23 frontend), 100% aprovados, executados também no CI a cada push e pull request.** Os relatórios detalhados ficam em `backend/target/surefire-reports/` após cada execução; recomenda-se anexar a saída final de `mvn test` e `npm test` em `docs/evidencias/`.
 
 Durante a execução, os testes revelaram defeitos que a revisão de código não havia apontado: `PotentialStubbingProblem` no próprio teste (ajustado), `LazyInitializationException` no histórico de fornadas (DEF-07, segunda causa) e a decodificação do JWT no frontend (DEF-10). A revisão do log do primeiro run do CI revelou que um resultado verde escondia 28 testes ignorados (DEF-12).
 
@@ -291,6 +294,6 @@ Durante a execução, os testes revelaram defeitos que a revisão de código nã
 | Credenciais de demonstração no login | Sempre visíveis, por decisão da equipe (facilita a avaliação) | Em uso real: `APP_SEED_ENABLED=false` e troca das senhas |
 | Dependências de desenvolvimento | Resolvido em 29/11: vite 8, vitest 5 e jsdom 31 com Node 22 (PR #1); `npm audit` sem vulnerabilidades | Rodar `npm audit` a cada atualização de dependência |
 | Token JWT em `localStorage` (R07) | Exposto a XSS | CSP no Nginx; cookie httpOnly em versão futura |
-| CORS fixo em localhost (R09) | Quebra em outro domínio | Tornar configurável por variável de ambiente |
+| CORS fixo em localhost (R09) | Resolvido na Fase 4 (PR #4): origens por `APP_CORS_ALLOWED_ORIGINS`; em produção o frontend e a API usam o mesmo domínio | — |
 | Instância única de API e banco (R10) | Sem alta disponibilidade | Aceito para o escopo acadêmico |
 
