@@ -2,7 +2,7 @@ import { useState }                                          from 'react'
 import { useStore }                                          from '../hooks/useStore'
 import { useFetch }                                          from '../hooks/useFetch'
 import { inventoryApi, productionApi }                       from '../api'
-import { Icon, Modal, Toast, StatusBadge, StockBar, useToast, fmtBRL, fmtQty, fmtDate, fmtTime } from '../components/ui'
+import { Icon, ProductImage, IngredientIcon, Modal, Toast, StatusBadge, StockBar, useToast, fmtBRL, fmtQty, fmtDate, fmtTime } from '../components/ui'
 
 const REASONS = ['Entrada de Produção', 'Venda Manual', 'Avaria / Perda', 'Inventário Periódico']
 
@@ -244,8 +244,8 @@ function ProductStockCard({ item, onEdit }) {
   return (
     <div className="bg-surface-container-low p-5 rounded-3xl transition-all hover:-translate-y-1 hover:shadow-xl">
       <div className="flex gap-4 mb-4">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-fixed to-surface-container-high flex items-center justify-center flex-shrink-0">
-          <Icon name="cake" fill className="text-primary opacity-40" style={{ fontSize: '40px' }} />
+        <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0">
+          <ProductImage name={item.productName} iconClassName="text-4xl" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-start gap-2">
@@ -281,7 +281,7 @@ function IngredientCard({ item, onEdit }) {
     <div className="bg-surface-container-low p-5 rounded-3xl transition-all hover:-translate-y-1 hover:shadow-xl">
       <div className="flex gap-4 mb-4">
         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-secondary-container to-surface-container-high flex items-center justify-center flex-shrink-0">
-          <Icon name="grocery" fill className="text-secondary opacity-40" style={{ fontSize: '40px' }} />
+          <IngredientIcon name={item.ingredientName} className="text-secondary text-4xl opacity-70" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex justify-between items-start gap-2">

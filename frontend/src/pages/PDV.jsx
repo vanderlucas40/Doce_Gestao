@@ -3,7 +3,7 @@ import { useAuth }                                                   from '../ho
 import { useStore }                                                  from '../hooks/useStore'
 import { useFetch }                                                  from '../hooks/useFetch'
 import { inventoryApi, salesApi }                                    from '../api'
-import { Icon, Modal, Toast, StockBar, useToast, fmtBRL, fmtTime }  from '../components/ui'
+import { Icon, ProductImage, Modal, Toast, StockBar, useToast, fmtBRL, fmtTime }  from '../components/ui'
 import { addItem, changeQty as changeCartQty, removeItem, cartTotal, cartQty as countItems, toSaleRequest } from '../utils/cart'
 import { todayISO }                                                  from '../utils/date'
 
@@ -192,8 +192,8 @@ export function PDV({ onTabChange = () => {} }) {
         <Modal onClose={() => setModal(null)}>
           <div className="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
           <div className="flex flex-col items-center text-center space-y-4 relative z-10">
-            <div className="w-16 h-16 bg-primary-fixed/40 rounded-2xl flex items-center justify-center">
-              <Icon name="cake" fill className="text-primary text-3xl" />
+            <div className="w-24 h-24 bg-primary-fixed/40 rounded-2xl overflow-hidden">
+              <ProductImage name={modal.productName} iconClassName="text-3xl" />
             </div>
             <div>
               <h3 className="font-serif text-2xl">{modal.productName}</h3>
@@ -265,9 +265,8 @@ function ProductCard({ item, onAdd }) {
         disabled ? 'opacity-50 cursor-not-allowed' : 'hover:shadow-xl hover:-translate-y-1 cursor-pointer'
       }`}>
       <div className="h-40 overflow-hidden relative bg-gradient-to-br from-primary-fixed to-surface-container-high">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Icon name="cake" fill className="text-primary opacity-[0.12]" style={{ fontSize: '80px' }} />
-        </div>
+        <ProductImage name={item.productName} iconClassName="text-7xl"
+          className="absolute inset-0 transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-primary font-bold text-xs">
           {fmtBRL(item.productPrice)}
         </div>

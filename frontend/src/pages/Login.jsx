@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth }  from '../hooks/useAuth'
+import ilustracaoLogin from '../assets/ilustracoes/login.svg'
 
 export function Login() {
   const { login }  = useAuth()
@@ -48,17 +49,8 @@ export function Login() {
 
           {/* Imagem decorativa */}
           <div className="hidden md:block w-full max-w-sm aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl shadow-on-surface/10 rotate-[-2deg] hover:rotate-0 transition-transform duration-700 bg-gradient-to-br from-primary-fixed via-surface-container to-surface-container-high">
-            <div className="w-full h-full flex items-center justify-center opacity-30">
-              <span
-                className="material-symbols-outlined text-primary"
-                style={{
-                  fontSize: '160px',
-                  fontVariationSettings: "'FILL' 1,'wght' 200,'GRAD' 0,'opsz' 48"
-                }}
-              >
-                cake
-              </span>
-            </div>
+            <img src={ilustracaoLogin} alt="Bolo confeitado de dois andares" draggable="false"
+              className="w-full h-full object-cover" />
           </div>
         </div>
 

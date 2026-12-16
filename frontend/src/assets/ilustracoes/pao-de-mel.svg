@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Quatro pães de mel recheados com doce de leite">
+  <defs>
+    <g id="pm">
+      <path d="M-34 10 v18 a34 9 0 0 0 68 0 v-18 z" fill="#5a2e1f"/>
+      <path d="M-34 10 q0 -36 34 -36 q34 0 34 36 a34 9 0 0 1 -68 0 z" fill="#4a2418"/>
+      <path d="M-24 -10 q10 -12 26 -12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".18"/>
+      <path d="M-30 12 q4 8 8 2 q4 10 10 3 q6 9 12 2 q6 9 12 1 q5 8 10 2" fill="none" stroke="#e0a95f" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="400" height="300" fill="#ffe9e5"/>
+  <circle cx="200" cy="150" r="118" fill="#ffdad3"/>
+  <ellipse cx="200" cy="240" rx="128" ry="18" fill="#2b1613" opacity=".08"/>
+  <ellipse cx="200" cy="226" rx="124" ry="24" fill="#ffffff"/>
+  <use href="#pm" x="158" y="146"/><use href="#pm" x="242" y="146"/>
+  <use href="#pm" x="120" y="196"/><use href="#pm" x="200" y="200"/>
+  <!-- um cortado mostrando o recheio -->
+  <g transform="translate(282 196)">
+    <path d="M-34 10 v18 a34 9 0 0 0 34 9 v-63 q-34 0 -34 36 z" fill="#4a2418"/>
+    <path d="M0 -26 q34 0 34 36 v18 a34 9 0 0 1 -34 9 z" fill="#c98d4a"/>
+    <path d="M0 -26 q34 0 34 36 v18 a34 9 0 0 1 -34 9 z" fill="none" stroke="#4a2418" stroke-width="6"/>
+    <path d="M2 6 h28" stroke="#e0a95f" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
