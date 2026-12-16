@@ -212,7 +212,7 @@ dc logs db                       # MySQL
 ## Testes
 ```bash
 cd backend && mvn test     # 61 testes; os de integração usam MySQL real via Testcontainers (Docker ativo)
-cd frontend && npm test    # 23 testes (Vitest + jsdom)
+cd frontend && npm test    # 26 testes (Vitest + jsdom)
 ```
 A cada push e pull request na `main`, o GitHub Actions roda os testes, o build, o smoke test do `docker-compose.yml` e o da pilha de produção. Plano completo em [`TestCasePlan.md`](TestCasePlan.md).
 
