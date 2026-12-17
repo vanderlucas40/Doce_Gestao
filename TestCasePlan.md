@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | Doce Gestão — sistema de gestão multi-loja para confeitarias |
 | Fase | Phase 3 — Macro Entrega 3: Desenvolvimento, Integração e Garantia da Qualidade |
-| Versão / data | 1.7 — 14/12/2026 |
+| Versão / data | 1.8 — 15/12/2026 |
 | Equipe | Vandemberg Lucas Lima Melo (2112090004) · Ítalo de Farias Costa (2515050012) |
 | Professor | Jeremias Araújo |
 | Repositório | https://github.com/vanderlucas40/Doce_Gestao |
@@ -135,7 +135,7 @@ cd frontend && npm test    # 23 casos
 | CT-CAD-02 | Preço zero é recusado com o campo indicado | API (MockMvc + MySQL real) | RF05, RN04, RNF05 | — | `SecurityApiIntegrationTest#precoZero` | ✅ Passou |
 | CT-CAD-03 | Excluir produto apenas o desativa e o tira da listagem | API (MockMvc + MySQL real) | RF05, RN05 | — | `SecurityApiIntegrationTest#desativarProduto` | ✅ Passou |
 
-### 4.7 Frontend (23 casos)
+### 4.7 Frontend (26 casos)
 
 | ID | Cenário e resultado esperado | Tipo | Requisitos | Defeito | Implementação | Resultado |
 |---|---|---|---|---|---|---|
@@ -162,6 +162,9 @@ cd frontend && npm test    # 23 casos
 | CT-FE-21 | Data completa dd/mm/aaaa para o CSV | Unitário (Vitest/jsdom) | RNF10, RF18 | DEF-20 | `format.test.js` | ✅ Passou |
 | CT-FE-22 | Com enabled=false não chama a API (loja ainda não carregada) | Unitário (Vitest/jsdom) | RNF05 | DEF-15 | `useFetch.test.jsx` | ✅ Passou |
 | CT-FE-23 | Busca quando a loja chega e ignora resposta antiga que chega depois | Unitário (Vitest/jsdom) | RNF05 | DEF-15 | `useFetch.test.jsx` | ✅ Passou |
+| CT-FE-24 | Produto de demonstração recebe a ilustração certa, sem depender de acento ou maiúscula | Unitário (Vitest/jsdom) | RNF04, RF07 | — | `productImage.test.js` | ✅ Passou |
+| CT-FE-25 | Produto sem ilustração e nome vazio caem no ícone padrão | Unitário (Vitest/jsdom) | RNF04, RF07 | — | `productImage.test.js` | ✅ Passou |
+| CT-FE-26 | Insumo recebe ícone pelo tipo; desconhecido usa o genérico | Unitário (Vitest/jsdom) | RNF04, RF12 | — | `productImage.test.js` | ✅ Passou |
 
 ## 5. Roteiro de aceitação manual
 
@@ -198,12 +201,12 @@ Executado com `docker compose up --build` em `http://localhost:3000`, dados de d
 | RF04 | CT-SEG-09 | 1 |
 | RF05 | CT-CAD-02, CT-CAD-03, CT-SEG-11 | 3 |
 | RF06 | CT-SEG-12 | 1 |
-| RF07 | CT-EST-01, CT-EST-04, CT-SEG-05 | 3 |
+| RF07 | CT-EST-01, CT-EST-04, CT-FE-24, CT-FE-25, CT-SEG-05 | 5 |
 | RF08 | CT-EST-02, CT-EST-04, CT-FE-20, CT-SEG-06 | 4 |
 | RF09 | CT-FE-01, CT-FE-02, CT-FE-03, CT-FE-04, CT-FE-05, CT-VEN-01, CT-VEN-04, CT-VEN-05 | 8 |
 | RF10 | CT-VEN-01, CT-VEN-03, CT-VEN-09, CT-VEN-10, CT-VEN-12, CT-VEN-14 | 6 |
 | RF11 | CT-EST-06, CT-FE-18, CT-FE-19, CT-VEN-07, CT-VEN-08 | 5 |
-| RF12 | CT-EST-06 | 1 |
+| RF12 | CT-EST-06, CT-FE-26 | 2 |
 | RF13 | CT-FIC-01, CT-FIC-02, CT-FIC-03, CT-FIC-04, CT-FIC-05, CT-SEG-13 | 6 |
 | RF14 | CT-PRO-04, CT-PRO-15 | 2 |
 | RF15 | CT-PRO-01, CT-PRO-02, CT-PRO-03 | 3 |
@@ -226,11 +229,12 @@ Executado com `docker compose up --build` em `http://localhost:3000`, dados de d
 | RNF01 | CT-FE-08, CT-FE-15, CT-SEG-01, CT-SEG-02, CT-SEG-04 | 5 |
 | RNF02 | CT-EST-05, CT-SEG-07, CT-SEG-08 | 3 |
 | RNF03 | CT-VEN-15, CT-VEN-16 | 2 |
+| RNF04 | CT-FE-24, CT-FE-25, CT-FE-26 | 3 |
 | RNF05 | CT-CAD-02, CT-FE-11, CT-FE-22, CT-FE-23, CT-PRO-05, CT-SEG-03, CT-SEG-15, CT-VEN-11 | 8 |
 | RNF06 | CT-EST-02, CT-EST-03, CT-PRO-14, CT-PRO-16, CT-VEN-06, CT-VEN-13 | 6 |
 | RNF10 | CT-FE-07, CT-FE-20, CT-FE-21 | 3 |
 
-**Requisitos Must/Should sem caso automatizado:** RF17, RNF04, RNF07, RNF08, RNF09, RN08, RN14 — cobertos pelo roteiro manual da seção 5 (CT-MAN-06 a CT-MAN-14). RNF07 e RNF08: CT-MAN-01 e CT-MAN-02.
+**Requisitos Must/Should sem caso automatizado:** RF17, RNF07, RNF08, RNF09, RN08, RN14 — cobertos pelo roteiro manual da seção 5 (CT-MAN-06 a CT-MAN-14). RNF07 e RNF08: CT-MAN-01 e CT-MAN-02.
 
 ## 7. Defeitos encontrados e corrigidos
 
@@ -282,7 +286,7 @@ Total: 22 defeitos, todos corrigidos; nenhum defeito Alta aberto.
 | 22/11/2026 | Correção DEF-21 | `mvn test` + `npm test` (equipe) e CI (commit `fcd5442`, tag `v6.0.0`) | 61/61, `Skipped: 0` + 23/23 ✅ |
 | 22/11/2026 | Conferência do DEF-21 na tela | Chrome: Estoque, Dashboard, PDV (admin e operador), Equipe | ✅ |
 
-**Total automatizado: 85 casos (62 backend + 23 frontend), 100% aprovados, executados também no CI a cada push e pull request.** Os relatórios detalhados ficam em `backend/target/surefire-reports/` após cada execução; recomenda-se anexar a saída final de `mvn test` e `npm test` em `docs/evidencias/`.
+**Total automatizado: 88 casos (62 backend + 26 frontend), 100% aprovados, executados também no CI a cada push e pull request.** Os relatórios detalhados ficam em `backend/target/surefire-reports/` após cada execução; recomenda-se anexar a saída final de `mvn test` e `npm test` em `docs/evidencias/`.
 
 Durante a execução, os testes revelaram defeitos que a revisão de código não havia apontado: `PotentialStubbingProblem` no próprio teste (ajustado), `LazyInitializationException` no histórico de fornadas (DEF-07, segunda causa) e a decodificação do JWT no frontend (DEF-10). A revisão do log do primeiro run do CI revelou que um resultado verde escondia 28 testes ignorados (DEF-12).
 
